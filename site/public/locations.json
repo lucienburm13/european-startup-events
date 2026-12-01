@@ -1,7 +1,7 @@
 {
   "source": "Open-Meteo Geocoding API (location data based on GeoNames)",
   "generatedFor": "European Startup Events",
-  "count": 85,
+  "count": 91,
   "locations": {
     "Amsterdam|Netherlands": {
       "city": "Amsterdam",
@@ -84,6 +84,15 @@
       "resolvedCountry": "Switzerland",
       "timezone": "Europe/Zurich"
     },
+    "Bielefeld|Germany": {
+      "city": "Bielefeld",
+      "country": "Germany",
+      "lat": 52.03333,
+      "lng": 8.53333,
+      "resolvedName": "Bielefeld",
+      "resolvedCountry": "Germany",
+      "timezone": "Europe/Berlin"
+    },
     "Bilbao|Spain": {
       "city": "Bilbao",
       "country": "Spain",
@@ -110,6 +119,15 @@
       "resolvedName": "Bochum",
       "resolvedCountry": "Germany",
       "timezone": "Europe/Berlin"
+    },
+    "Bodø|Norway": {
+      "city": "Bodø",
+      "country": "Norway",
+      "lat": 67.28267,
+      "lng": 14.37513,
+      "resolvedName": "Bodø",
+      "resolvedCountry": "Norway",
+      "timezone": "Europe/Oslo"
     },
     "Bologna|Italy": {
       "city": "Bologna",
@@ -182,6 +200,15 @@
       "resolvedName": "Chișinău",
       "resolvedCountry": "Moldova",
       "timezone": "Europe/Chisinau"
+    },
+    "Cluj-Napoca|Romania": {
+      "city": "Cluj-Napoca",
+      "country": "Romania",
+      "lat": 46.76667,
+      "lng": 23.6,
+      "resolvedName": "Cluj-Napoca",
+      "resolvedCountry": "Romania",
+      "timezone": "Europe/Bucharest"
     },
     "Cologne|Germany": {
       "city": "Cologne",
@@ -318,6 +345,15 @@
       "resolvedCountry": "The Netherlands",
       "timezone": "Europe/Amsterdam"
     },
+    "Istanbul|Türkiye": {
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "lat": 41.01384,
+      "lng": 28.94966,
+      "resolvedName": "Istanbul",
+      "resolvedCountry": "Republic of Türkiye",
+      "timezone": "Europe/Istanbul"
+    },
     "Kristiansand|Norway": {
       "city": "Kristiansand",
       "country": "Norway",
@@ -326,6 +362,15 @@
       "resolvedName": "Kristiansand",
       "resolvedCountry": "Norway",
       "timezone": "Europe/Oslo"
+    },
+    "Lausanne|Switzerland": {
+      "city": "Lausanne",
+      "country": "Switzerland",
+      "lat": 46.516,
+      "lng": 6.63282,
+      "resolvedName": "Lausanne",
+      "resolvedCountry": "Switzerland",
+      "timezone": "Europe/Zurich"
     },
     "Leeds|United Kingdom": {
       "city": "Leeds",
@@ -570,6 +615,15 @@
       "resolvedCountry": "Bosnia and Herzegovina",
       "timezone": "Europe/Sarajevo"
     },
+    "Skopje|North Macedonia": {
+      "city": "Skopje",
+      "country": "North Macedonia",
+      "lat": 41.99646,
+      "lng": 21.43141,
+      "resolvedName": "Skopje",
+      "resolvedCountry": "North Macedonia",
+      "timezone": "Europe/Skopje"
+    },
     "Sofia|Bulgaria": {
       "city": "Sofia",
       "country": "Bulgaria",
@@ -772,6 +826,10 @@
   "unresolved": [
     {
       "key": "Luxembourg City|Luxembourg",
+      "error": "no result"
+    },
+    {
+      "key": "Nordic region|Nordic countries",
       "error": "no result"
     }
   ]
