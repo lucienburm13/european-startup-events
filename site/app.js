@@ -530,9 +530,9 @@
 
   function icsEscape(s=''){ return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;'); }
   function icsDate(s){ return String(s||'').replace(/-/g,''); }
-  function buildIcs(events,name='European Startup Events'){
+  function buildIcs(events,name='European Startup Ecosystem Events'){
     const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//European Startup Events//Export//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',`X-WR-CALNAME:${icsEscape(name)}`];
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//European Startup Ecosystem Events//Export//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',`X-WR-CALNAME:${icsEscape(name)}`];
     events.forEach(e=>{
       const endExclusive=ymd(addDays(parseYmd(e.end||e.start),1));
       lines.push('BEGIN:VEVENT',`UID:euse-${e.id}@european-startup-events`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${icsDate(e.start)}`,`DTEND;VALUE=DATE:${icsDate(endExclusive)}`,`SUMMARY:${icsEscape(e.title||e.name)}`);
@@ -569,11 +569,11 @@
     const source=$('#event-source-link'); if(source){ source.hidden=!e.source; if(e.source) source.href=e.source; }
     const verified=$('#event-verified'); if(verified) verified.textContent=e.lastVerified?`Verified ${e.lastVerified}`:'';
     const google=$('#event-google-link'); if(google) google.href=googleEventUrl(e);
-    const ics=$('#event-ics-download'); if(ics) ics.onclick=()=>downloadIcs([e],`european-startup-event-${e.id}.ics`,e.name);
+    const ics=$('#event-ics-download'); if(ics) ics.onclick=()=>downloadIcs([e],`european-startup-ecosystem-event-${e.id}.ics`,e.name);
   }
 
   function downloadSelectionIcs(){
-    downloadIcs(state.filtered,'european-startup-events-selection.ics','European Startup Events — current selection');
+    downloadIcs(state.filtered,'european-startup-ecosystem-events-selection.ics','European Startup Ecosystem Events — current selection');
   }
 
   function renderSelectionCalendar(){
