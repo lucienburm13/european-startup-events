@@ -9,17 +9,23 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="./styles.css?v=20260929-app-switcher">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700&family=Mona+Sans:wght@400;500;600;700;800&display=swap">
-  <style>
-    .pe-global-nav{position:sticky;top:0;z-index:40;background:white}
-    .site-header{top:64px}
-    .site-header .header-actions{flex-wrap:wrap;justify-content:flex-end}
-    @media(max-width:850px){.site-header{top:58px}}
-    @media(max-width:520px){.site-header{position:relative;top:0}.site-header .header-actions{justify-content:flex-start}.site-header .es-euro-btn{font-size:10px;padding:3px 6px}}
-  </style>
+  <style>/* Shared Prompting Europe navigation v3 — identical on PE and Events. */
+.pe-global{position:sticky;top:0;z-index:100;background:#fff;color:#191919;font:500 14px "Funnel Sans",Arial,sans-serif;border-bottom:1px solid #d6d6d6}
+.pe-global *{box-sizing:border-box}.pe-global a{color:inherit;text-decoration:none}.pe-global a:focus-visible,.pe-global summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pe-global-inner{max-width:1220px;margin:0 auto;padding:0 32px;min-height:64px;display:flex;align-items:center;gap:26px}
+.pe-global-brand{display:flex;align-items:center;flex:none;min-width:0}.pe-global-brand img{display:block;width:144px;height:auto;max-height:52px;object-fit:contain;mix-blend-mode:multiply}
+.pe-global-links{display:flex;align-items:center;gap:24px;margin:auto}.pe-global-links a{font-size:14px;font-weight:600;white-space:nowrap;padding:21px 0 19px;border-bottom:2px solid transparent}.pe-global-links a:hover,.pe-global-links a[aria-current="page"]{border-bottom-color:#191919}
+.pe-global-work{font-size:14px;font-weight:600;white-space:nowrap;border:1px solid #191919;border-radius:4px;padding:9px 14px}.pe-global-work:hover{background:#191919;color:white}
+.pe-global-mobile{display:none}.pe-global-mobile summary{cursor:pointer;list-style:none;padding:9px;font-weight:600}.pe-global-mobile summary::-webkit-details-marker{display:none}.pe-global-mobile nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #d6d6d6;box-shadow:0 8px 20px #0001;padding:8px 22px 14px;display:flex;flex-direction:column}.pe-global-mobile nav a{padding:12px 0;border-bottom:1px solid #eee;font-weight:600}.pe-global-mobile nav a[aria-current="page"]{font-weight:800;border-bottom-color:#191919}
+@media(max-width:850px){.pe-global-inner{min-height:58px;padding:0 22px;gap:12px}.pe-global-brand img{width:128px;max-height:46px}.pe-global-links{display:none}.pe-global-mobile{display:block;margin-left:auto}.pe-global-work{font-size:12px;padding:7px 10px}}
+@media(max-width:360px){.pe-global-inner{padding:0 12px;gap:5px}.pe-global-brand img{width:108px;max-height:39px}.pe-global-work{padding:7px 8px}}
+
+.site-header{top:64px}.site-header .header-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:850px){.site-header{top:58px}}@media(max-width:520px){.site-header{position:relative;top:0}.site-header .header-actions{justify-content:flex-start}.site-header .es-euro-btn{font-size:10px;padding:3px 6px}}
+</style>
 </head>
 <body>
-  <div class="pe-global-nav"><pe-header active="events"><nav aria-label="Prompting Europe" style="padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:600 14px Arial,sans-serif;background:white;border-bottom:1px solid #d6d6d6"><a href="https://prompting-europe.sites.deploybase.eu/" style="font-weight:800">Prompting Europe</a><a href="https://prompting-europe.sites.deploybase.eu/#goals">Goals</a><a href="https://prompting-europe.sites.deploybase.eu/#ideas">Ideas</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.sites.deploybase.eu/#community">Community</a><a href="https://prompting-europe.sites.deploybase.eu/#capital">Capital</a><a href="https://prompting-europe.sites.deploybase.eu/#work">Work with us</a></nav></pe-header></div>
-  <script src="https://prompting-europe.sites.deploybase.eu/assets/shared/header.js?v=2" defer></script>
+  <header class="pe-global"><div class="pe-global-inner"><a class="pe-global-brand" href="https://prompting-europe.sites.deploybase.eu/" aria-label="Prompting Europe home"><img src="./assets/brand/prompting-europe-logo.png" alt="Prompting Europe" width="144" height="52"></a><nav class="pe-global-links" aria-label="Main navigation"><a href="https://prompting-europe.sites.deploybase.eu/goals/">Goals</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.sites.deploybase.eu/#community">Community</a><a href="https://prompting-europe.sites.deploybase.eu/#capital">Capital</a><a href="https://prompting-europe.sites.deploybase.eu/#ideas">Ideas</a></nav><details class="pe-global-mobile"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="https://prompting-europe.sites.deploybase.eu/goals/">Goals</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.sites.deploybase.eu/#community">Community</a><a href="https://prompting-europe.sites.deploybase.eu/#capital">Capital</a><a href="https://prompting-europe.sites.deploybase.eu/#ideas">Ideas</a></nav></details><a class="pe-global-work" href="https://prompting-europe.sites.deploybase.eu/work-with-us/">Work with us</a></div></header>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="European Startup Ecosystem Events">
       <strong class="brand-wordmark" aria-hidden="true">Ecosystem Events</strong>
