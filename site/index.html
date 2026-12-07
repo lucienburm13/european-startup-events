@@ -8,27 +8,29 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="./styles.css?v=20260929-app-switcher">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700&family=Mona+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    .pe-global-nav{position:sticky;top:0;z-index:40;background:white}
+    .site-header{top:64px}
+    .site-header .header-actions{flex-wrap:wrap;justify-content:flex-end}
+    @media(max-width:850px){.site-header{top:58px}}
+    @media(max-width:520px){.site-header{position:relative;top:0}.site-header .header-actions{justify-content:flex-start}.site-header .es-euro-btn{font-size:10px;padding:3px 6px}}
+  </style>
 </head>
 <body>
-  <div class="es-topbar">
-    <div class="es-container">
-      <nav class="es-nav" aria-label="Startup apps">
-        <a href="/" class="es-tab es-active" aria-current="page">Startup Events</a>
-        <a href="https://eurosunday.lovable.app" class="es-tab">Startup News</a>
-      </nav>
-      <button type="button" class="es-euro-btn" data-open="stack" aria-label="Open European Stack Index">
-        <span aria-hidden="true">🇪🇺</span>
-        <span>Euro stack</span>
-        <span class="es-muted"><strong id="stack-eu-footer">—</strong> Euro · <strong id="stack-open-footer">—</strong> open</span>
-      </button>
-    </div>
-  </div>
+  <div class="pe-global-nav"><pe-header active="events"><nav aria-label="Prompting Europe" style="padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font:600 14px Arial,sans-serif;background:white;border-bottom:1px solid #d6d6d6"><a href="https://prompting-europe.sites.deploybase.eu/" style="font-weight:800">Prompting Europe</a><a href="https://prompting-europe.sites.deploybase.eu/#goals">Goals</a><a href="https://prompting-europe.sites.deploybase.eu/#ideas">Ideas</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.sites.deploybase.eu/#community">Community</a><a href="https://prompting-europe.sites.deploybase.eu/#capital">Capital</a><a href="https://prompting-europe.sites.deploybase.eu/#work">Work with us</a></nav></pe-header></div>
+  <script src="https://prompting-europe.sites.deploybase.eu/assets/shared/header.js?v=1" defer></script>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="European Startup Ecosystem Events">
       <strong class="brand-wordmark" aria-hidden="true">Ecosystem Events</strong>
       <small>European Startup Ecosystem Events</small>
     </a>
     <div class="header-actions">
+      <button type="button" class="es-euro-btn" data-open="stack" aria-label="Open European Stack Index">
+        <span aria-hidden="true">🇪🇺</span>
+        <span>Euro stack</span>
+        <span class="es-muted"><strong id="stack-eu-footer">—</strong> Euro · <strong id="stack-open-footer">—</strong> open</span>
+      </button>
       <button class="outline-button" data-open="calendar-help">Subscribe to calendars</button>
       <button class="solid-button" id="submit-top">Submit an event</button>
     </div>
