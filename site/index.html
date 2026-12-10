@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="European Startup Ecosystem Events — a curated calendar for the European startup ecosystem.">
+  <title>European Startup Ecosystem Events</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./styles.css?v=20260929-app-switcher">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700&family=Mona+Sans:wght@400;500;600;700;800&display=swap">
+  <style>/* Shared Prompting Europe navigation v3 — identical on PE and Events. */
+.pe-global{position:sticky;top:0;z-index:100;background:#fff;color:#191919;font:500 14px "Funnel Sans",Arial,sans-serif;border-bottom:1px solid #d6d6d6}
+.pe-global *{box-sizing:border-box}.pe-global a{color:inherit;text-decoration:none}.pe-global a:focus-visible,.pe-global summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pe-global-inner{max-width:1220px;margin:0 auto;padding:0 32px;min-height:64px;display:flex;align-items:center;gap:26px}
+.pe-global-brand{display:flex;align-items:center;flex:none;min-width:0}.pe-global-brand img{display:block;width:144px;height:auto;max-height:52px;object-fit:contain;mix-blend-mode:multiply}
+.pe-global-links{display:flex;align-items:center;gap:24px;margin:auto}.pe-global-links a{font-size:14px;font-weight:600;white-space:nowrap;padding:21px 0 19px;border-bottom:2px solid transparent}.pe-global-links a:hover,.pe-global-links a[aria-current="page"]{border-bottom-color:#191919}
+.pe-global-work{font-size:14px;font-weight:600;white-space:nowrap;border:1px solid #191919;border-radius:4px;padding:9px 14px}.pe-global-work:hover{background:#191919;color:white}
+.pe-global-mobile{display:none}.pe-global-mobile summary{cursor:pointer;list-style:none;padding:9px;font-weight:600}.pe-global-mobile summary::-webkit-details-marker{display:none}.pe-global-mobile nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #d6d6d6;box-shadow:0 8px 20px #0001;padding:8px 22px 14px;display:flex;flex-direction:column}.pe-global-mobile nav a{padding:12px 0;border-bottom:1px solid #eee;font-weight:600}.pe-global-mobile nav a[aria-current="page"]{font-weight:800;border-bottom-color:#191919}
+@media(max-width:850px){.pe-global-inner{min-height:58px;padding:0 22px;gap:12px}.pe-global-brand img{width:128px;max-height:46px}.pe-global-links{display:none}.pe-global-mobile{display:block;margin-left:auto}.pe-global-work{font-size:12px;padding:7px 10px}}
+@media(max-width:360px){.pe-global-inner{padding:0 12px;gap:5px}.pe-global-brand img{width:108px;max-height:39px}.pe-global-work{padding:7px 8px}}
+
+.site-header{top:64px}.site-header .header-actions{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:850px){.site-header{top:58px}}@media(max-width:520px){.site-header{position:relative;top:0}.site-header .header-actions{justify-content:flex-start}.site-header .es-euro-btn{font-size:10px;padding:3px 6px}}
+</style>
+</head>
+<body>
+  <header class="pe-global"><div class="pe-global-inner"><a class="pe-global-brand" href="https://prompting-europe.on.deploybase.dev/" aria-label="Prompting Europe home"><img src="./assets/brand/prompting-europe-logo.png" alt="Prompting Europe" width="144" height="52"></a><nav class="pe-global-links" aria-label="Main navigation"><a href="https://prompting-europe.on.deploybase.dev/objectives/">Objectives</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.on.deploybase.dev/community/">Community</a><a href="https://prompting-europe.on.deploybase.dev/capital/">Capital</a><a href="https://prompting-europe.on.deploybase.dev/ideas/">Ideas</a></nav><details class="pe-global-mobile"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="https://prompting-europe.on.deploybase.dev/objectives/">Objectives</a><a href="https://eurosunday.lovable.app/">News</a><a href="https://european-startup-events.sites.deploybase.eu/" aria-current="page">Events</a><a href="https://prompting-europe.on.deploybase.dev/community/">Community</a><a href="https://prompting-europe.on.deploybase.dev/capital/">Capital</a><a href="https://prompting-europe.on.deploybase.dev/ideas/">Ideas</a></nav></details><a class="pe-global-work" href="https://prompting-europe.on.deploybase.dev/work-with-us/">Work with us</a></div></header>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="European Startup Ecosystem Events">
+      <strong class="brand-wordmark" aria-hidden="true">Ecosystem Events</strong>
+      <small>European Startup Ecosystem Events</small>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="es-euro-btn" data-open="stack" aria-label="Open European Stack Index">
+        <span aria-hidden="true">🇪🇺</span>
+        <span>Euro stack</span>
+        <span class="es-muted"><strong id="stack-eu-footer">—</strong> Euro · <strong id="stack-open-footer">—</strong> open</span>
+      </button>
+      <button class="outline-button" data-open="calendar-help">Subscribe to calendars</button>
+      <button class="solid-button" id="submit-top">Submit an event</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">ALL THE GO-TO EVENTS IN THE EUROPEAN STARTUP ECOSYSTEM</p>
+      <h1>European Startup<br>Ecosystem Events.</h1>
+      <p class="pe-initiative-attribution" style="font-size:14px;font-weight:650;margin:6px 0 14px">A Prompting Europe Initiative</p>
+      <p class="hero-copy">One curated source for the events that matter across Europe’s startup ecosystem. Verified links, visible uncertainty, no pay-to-play rankings.</p>
+    </section>
+
+    <section class="map-panel" id="map-panel">
+      <div class="map-panel-head">
+        <div><p class="eyebrow">EXPLORE EUROPE</p><h2>Where it’s happening.</h2></div>
+        <button class="outline-button compact-button" id="toggle-map" aria-expanded="true">Hide map</button>
+      </div>
+      <div id="view-map"></div>
+    </section>
+
+    <section class="filters" aria-label="Event filters">
+      <div class="strip-row filter-strip-row">
+        <div class="filter-track" id="filter-track">
+          <label><span>Period</span><select id="filter-period"><option value="30" selected>Next 30 days</option><option value="90">Next 90 days</option><option value="thisYear">Rest of year</option><option value="nextYear">Next year</option><option value="past90">Past 90 days</option><option value="upcoming">All upcoming</option><option value="custom">Custom dates…</option></select></label>
+          <label><span>Type</span><select id="filter-calendar"><option value="All">All events</option></select></label>
+          <label><span>Format</span><select id="filter-format"><option value="All">All formats</option><option value="In-person">In-person</option><option value="Online">Online</option><option value="Hybrid">Hybrid</option></select></label>
+          <label><span>Country</span><select id="filter-country"><option value="All">All countries</option></select></label>
+          <label><span>City</span><select id="filter-city"><option value="All">All cities</option></select></label>
+          <label class="search-label"><span>Search</span><input id="filter-search" placeholder="AI, fintech, investor…"></label>
+        </div>
+        <div class="strip-progress" role="scrollbar" tabindex="-1" aria-controls="filter-track" aria-label="Scroll event filters" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+      </div>
+      <div class="strip-row hub-strip-row">
+        <div class="hub-cities" id="hub-cities" hidden></div>
+        <div class="strip-progress" role="scrollbar" tabindex="-1" aria-controls="hub-cities" aria-label="Scroll cities" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+      </div>
+      <div class="custom-dates" id="custom-dates" hidden>
+        <label><span>From</span><input id="filter-from" type="date"></label>
+        <label><span>To</span><input id="filter-to" type="date"></label>
+      </div>
+    </section>
+
+    <section class="results-head">
+      <div><strong id="result-count">Loading…</strong><button class="source-note source-date-button" id="source-note" type="button" title="Change date range"></button></div>
+      <div class="results-actions">
+        <button class="outline-button compact-button" id="add-selection">Add events to calendar</button>
+        <div class="view-tabs" role="tablist" aria-label="View"><button class="active" data-view="list">List</button><button data-view="calendar">Calendar</button></div>
+      </div>
+    </section>
+
+    <section id="view-list"></section>
+    <section id="view-calendar" hidden></section>
+
+    <section class="submission" id="submit">
+      <div><p class="eyebrow">MISSING SOMETHING?</p><h2>Submit an event.</h2><p>Start with the official event page. We check for duplicates, relevance and fit before anything enters the public calendar.</p></div>
+      <div class="submission-card">
+        <label><span>Official event or programme URL</span><input id="submission-url" type="url" placeholder="https://…"></label>
+        <button class="solid-button" id="submit-card">Check &amp; submit</button>
+        <small>An official public URL is required. Submission does not guarantee publication.</small>
+      </div>
+    </section>\n\n    <section class="support-orgs" id="support-orgs" hidden>
+      <p class="eyebrow">STARTUP ORGANISATIONS</p>
+      <h2 id="org-copy">Please support your startup organisation:</h2>
+      <div class="org-grid" id="org-grid"></div>
+    </section>
+
+
+  </main>
+
+  <footer>
+    <div><strong>European Startup Ecosystem Events</strong><p>Built to make the European startup ecosystem easier to navigate.</p></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-calendar-help" hidden>
+    <div class="modal">
+      <div class="modal-head"><h2>Add to your calendar</h2><button data-close>×</button></div>
+      <p>Your current filters can be downloaded as a one-time calendar file. Live subscriptions keep updating automatically.</p>
+      <div id="calendar-selection"></div>
+      <h3 class="modal-subhead">Live subscriptions</h3>
+      <div id="calendar-options"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-stack" hidden>
+    <div class="modal">
+      <div class="modal-head"><h2 id="stack-title">European Stack Index</h2><button data-close>×</button></div>
+      <p>A simple view of how European and open the website stack is. Production and maintenance tools are shown separately.</p>
+      <div id="stack-table"></div>
+      <small>EuroStack-inspired, not an official EuroStack score. This looks at the application layer, not chips or underlying physical infrastructure.</small>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-event-calendar" hidden>
+    <div class="modal event-detail-modal">
+      <div class="modal-head"><h2 id="event-calendar-title">Event details</h2><button data-close>×</button></div>
+      <p class="event-detail-meta" id="event-calendar-meta"></p>
+      <div class="event-detail-badges" id="event-calendar-badges"></div>
+      <p class="event-detail-notes" id="event-calendar-notes" hidden></p>
+      <div class="event-detail-links">
+        <a id="event-source-link" target="_blank" rel="noopener">Official source ↗</a>
+        <span id="event-verified"></span>
+      </div>
+      <div class="event-calendar-actions"><a class="solid-button" id="event-google-link" target="_blank" rel="noopener">Add to Google Calendar</a><button class="outline-button" id="event-ics-download">Download .ics</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-submit" hidden>
+    <div class="modal">
+      <div class="modal-head"><h2>Submit an event</h2><button data-close>×</button></div>
+      <p id="submit-intro">Paste the official public event page. We check for duplicates first; every submission is then reviewed for relevance and fit.</p>
+      <form id="submit-form" class="submit-form">
+        <label>Official event or programme URL<input id="submit-url-full" name="url" type="url" required placeholder="https://…"></label>
+        <button class="solid-button" type="submit">Check &amp; submit</button>
+        <div class="submit-status" id="submit-status"></div>
+      </form>
+      <div id="tally-submit-wrap" class="tally-submit-wrap" hidden>
+        <iframe id="tally-submit-frame" class="tally-submit-frame" title="Submit event for review" loading="lazy"></iframe>
+      </div>
+      <div id="submit-success" class="submit-success" role="status" hidden>
+        <h3>Event submitted</h3>
+        <p>Thanks. We’ll review it manually before it appears on the website or in the calendar. We’ll also check the source, relevance and possible duplicates.</p>
+        <button class="outline-button" id="submit-another" type="button">Submit another event</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script src="./config.js?v=20260926-ecosystem"></script>
+  <script src="./app.js?v=20261206-ecosystem-brand"></script>
+</body>
+</html>
